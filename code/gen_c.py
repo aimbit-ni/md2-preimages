@@ -303,6 +303,11 @@ def generate(N: int, F: tuple[int, ...], GL: list[int], GR: list[int], outer: tu
         nk = len(conds)
         if nk == 0:
             raise SystemExit("Plan ohne Trefferbedingung")
+        if len(GLc) >= 8:
+            raise ValueError(
+                f"C codegen builds an in-memory uint64_t-indexed table with 64-bit FNV-1a match keys; "
+                f"L-side has {len(GLc)} free bytes (2^{8 * len(GLc)} entries), exceeding uint64_t/64-bit-key limits"
+            )
         w(f"#define NKEY {nk}\n#define NGL {len(GLc)}\n")
         w("typedef struct { uint64_t h; uint8_t v[NGL]; } ent_t;\n")
         w("static ent_t *tab; static uint64_t ntab = 0, captab = 0;\n")

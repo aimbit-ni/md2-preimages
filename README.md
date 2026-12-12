@@ -55,7 +55,7 @@ block, and every verified preimage is distinct from its source block.
      produces 24 false hits across 20 runs (predicted 1/run) while indirect matching produces
      0 false hits (predicted $2^{-8}$/run) and recovers 20/20 source blocks with $2^{16}$
      L-table entries.
-- **Notes:** `N = 18` ($2^{88}$ time / $2^{80}$ memory) is a counting-verified complexity bound (no full-size run executed); KMMT (J. Cryptology 2010) fixed-CV comparison and padded MD2 (`md2-padded`) are out of scope.
+- **Notes:** `N = 18` ($2^{88}$ time / $2^{80}$ memory) is a counting-verified complexity bound (no full-size run executed); `code/gen_c.py` stores L-tables in a `uint64_t`-indexed array with 64-bit FNV-1a match keys for the concrete `N <= 5` and planted checks, so a full-size $2^{80}$-entry matching run would require a separate external-storage / wider-key implementation. KMMT (J. Cryptology 2010) fixed-CV comparison and padded MD2 (`md2-padded`) are out of scope.
 
 ## Files
 
