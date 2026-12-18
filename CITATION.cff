@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these verified preimages, solvers, complexity models, or verification scripts, please cite this repository along with the commit SHA."
+title: "Pass-Reduced MD2 Preimages and Fixed-CV MITM Complexity Model"
+type: software
+authors:
+  - family-names: Ioannidis
+    given-names: Nikolaos
+license: MIT
+repository-code: "https://github.com/aimbit-ni/md2-preimages"
+keywords:
+  - cryptanalysis
+  - preimage attack
+  - MD2
+  - meet-in-the-middle

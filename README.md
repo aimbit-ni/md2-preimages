@@ -66,13 +66,15 @@ block, and every verified preimage is distinct from its source block.
 
 ## Citation
 
+See [`CITATION.cff`](CITATION.cff) (or GitHub's *Cite this repository* button). To reference a specific result, cite the commit SHA:
+
 ```bibtex
 @misc{ioannidis2026md2,
   title={Pass-Reduced {MD2} Preimages and Fixed-{CV} {MITM} Complexity Model},
   author={Ioannidis, Nikolaos},
   year={2026},
   publisher={GitHub},
-  howpublished={\url{https://github.com/aimbit-ni/md2-preimages}},
+  howpublished={\url{https://github.com/aimbit-ni/md2-preimages}}
 }
 ```
 
