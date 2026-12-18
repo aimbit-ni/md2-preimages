@@ -6,3 +6,4 @@ __pycache__/
 runs/
 code/loeser_*
 code/*.c
+!code/md2_n6.c

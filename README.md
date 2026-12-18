@@ -1,11 +1,9 @@
 # Pass-Reduced MD2 Preimages and Fixed-CV MITM Complexity Model
 
-Verified compression-function preimages for **pass-reduced MD2 (`md2-compress`, N = 2..5 passes)**
-and a **counting-verified indirect-matching MITM model** for full 18-pass MD2 with fixed
-chaining value, together with a standalone zero-dependency RFC 1319 verifier:
+Verified **1-block unpadded** (`md2-compress`, 16 bytes, no RFC 1319 padding or checksum block) preimages for pass-reduced MD2 (`N = 2..6` passes, up to 33.33%) and a counting-verified indirect-matching MITM complexity model for full 18-pass MD2 with fixed chaining value, together with a standalone zero-dependency RFC 1319 verifier:
 
 ```bash
-python3 verify.py                 # RFC 1319 self-tests + 12/12 verified preimages + controls
+python3 verify.py                 # RFC 1319 self-tests + 15/15 verified preimages + controls
 python3 verify.py --check-model   # also verify the N=18 and MD2-4 counting model
 ```
 
@@ -35,6 +33,7 @@ block, and every verified preimage is distinct from its source block.
 | **3** | **Solved (3/3)** | 3 | `<0.2 s` per target on 1 CPU core |
 | **4** | **Solved (3/3)** | 3 | `<0.7 s` per target on 1 CPU core |
 | **5** | **Solved (3/3)** | 3 | 1/3 in 48.5 s on 2013 Xeon E5-2650 v2 (120 s budget); 3/3 in 17.4–56.4 s on Apple Silicon (1 core) |
+| **6** | **Solved (3/3)** | 3 | 3/3 (`4.921 s, 145.882 s, 170.520 s` on Apple M1 Max 8T at `5.50–5.57 B/s` via `code/md2_n6.c` Diagonal-NEON) |
 
 ### (b) Model + planted-mechanism verification for full 18-pass MD2 (fixed CV)
 
@@ -60,8 +59,8 @@ block, and every verified preimage is distinct from its source block.
 ## Files
 
 - [`verify.py`](verify.py) — standalone zero-dependency RFC 1319 MD2 verifier, negative controls, and `--check-model`
-- [`preimages.json`](preimages.json) — 12 verified `md2-compress` preimages (`N = 2..5`, 3 per step)
-- [`code/`](code/) — sanitized planning model, C code generator, and verification scripts
+- [`preimages.json`](preimages.json) — 15 verified `md2-compress` preimages (`N = 2..6`, 3 per step)
+- [`code/`](code/) — sanitized planning model, C code generator, standalone `md2_n6.c` C11/NEON solver, and verification scripts
 - [`METHOD.md`](METHOD.md) — byte-grid formulation, indirect matching, and cost table (`N = 2..18`)
 - [`LICENSE`](LICENSE) — MIT License (Nikolaos Ioannidis)
 
