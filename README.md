@@ -1,10 +1,20 @@
 # Pass-Reduced MD2 Preimages and Fixed-CV MITM Complexity Model
 
-Verified **1-block unpadded** (`md2-compress`, 16 bytes, no RFC 1319 padding or checksum block) preimages for pass-reduced MD2 (`N = 2..6` passes, up to 33.33%) and a counting-verified indirect-matching MITM complexity model for full 18-pass MD2 with fixed chaining value, together with a standalone zero-dependency RFC 1319 verifier:
+Verified **1-block unpadded** (`md2-compress`, 16 bytes, no RFC 1319 padding or checksum block) preimages and live portable C11 CPU solvers (Linux `x86_64` / `arm64`, macOS, Windows WSL2) for pass-reduced MD2 (`N = 2..6` passes, up to 33.33%), together with a counting-verified indirect-matching MITM complexity model for full 18-pass MD2 (fixed chaining value) and a standalone zero-dependency RFC 1319 verifier.
+
+## Quickstart (Verify & Solve Live on Your Own Target)
+
+Requires only `python3` (standard library) and a C11 compiler (`cc`, `gcc`, or `clang`). `solve.py` compiles into `/tmp` (never writing binaries into the repo).
 
 ```bash
-python3 verify.py                 # RFC 1319 self-tests + 15/15 verified preimages + controls
-python3 verify.py --check-model   # also verify the N=18 and MD2-4 counting model
+# Verify RFC 1319 self-tests + all 15 stored preimages + negative controls (< 0.1 s)
+python3 -B verify.py
+python3 -B verify.py --check-model   # also verify the N=18 and MD2-4 counting model
+
+# Solve LIVE on your own string or fresh OS randomness (solver never sees the source block)
+python3 -B solve.py --passes 4 --target-text "your-own-test-2026"   # N=4 (< 1 s, 1 core)
+python3 -B solve.py --passes 5 --random                             # N=5 (seconds, 1 core)
+python3 -B solve.py --passes 6 --target-text "hello" --threads 8    # N=6 Diagonal-NEON/scalar
 ```
 
 `verify.py` implements RFC 1319 MD2 (including the published checksum erratum), self-tests
@@ -58,11 +68,16 @@ block, and every verified preimage is distinct from its source block.
 
 ## Files
 
+- [`solve.py`](solve.py) — live arbitrary-target C11 solver CLI for `N = 2..6` passes (compiles into `/tmp`, supports `--target-text` / `--target-hex` / `--random`, verifies via `verify.py` + distinct-from-source-block check)
 - [`verify.py`](verify.py) — standalone zero-dependency RFC 1319 MD2 verifier, negative controls, and `--check-model`
 - [`preimages.json`](preimages.json) — 15 verified `md2-compress` preimages (`N = 2..6`, 3 per step)
 - [`code/`](code/) — sanitized planning model, C code generator, standalone `md2_n6.c` C11/NEON solver, and verification scripts
 - [`METHOD.md`](METHOD.md) — byte-grid formulation, indirect matching, and cost table (`N = 2..18`)
 - [`LICENSE`](LICENSE) — MIT License (Nikolaos Ioannidis)
+
+## Related Repositories
+
+- [`aimbit-ni/step-reduced-hash-preimages`](https://github.com/aimbit-ni/step-reduced-hash-preimages) — unified 44-family archive (512 verified preimages, 65 live solvers, single-file `mini_verify.py`)
 
 ## Citation
 
